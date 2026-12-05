@@ -1,5 +1,5 @@
 import Handlebars from 'handlebars';
-import nodemailer from 'nodemailer';
+import nodemailer, { type SendMailOptions } from 'nodemailer';
 import type SMTPTransport from 'nodemailer/lib/smtp-transport';
 import { readFile } from 'fs/promises';
 import { existsSync } from 'fs';
@@ -269,7 +269,7 @@ export const createMailer: CreateMailer = (templatePath) => {
     log.info(
       `Sending mail from=${fromStr} to=${toStr} subject=${mailOptions.subject} body=${bodyPreview}`,
     );
-    const payload: nodemailer.SendMailOptions = {
+    const payload: SendMailOptions = {
       from: mailOptions.from,
       to: mailOptions.to,
       subject: mailOptions.subject,
